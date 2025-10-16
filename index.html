@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="flex items-center justify-center bg-gray-100 min-h-screen">
+    <form
+      id="registerForm"
+      class="bg-white shadow-lg p-8 rounded-lg w-full max-w-md"
+    >
+      <h2 class="text-center text-2xl text-blue-600 mb-6 font-bold">
+        Registration Form
+      </h2>
+      <div class="mt-4">
+        <label class="block text-gray-700 font-medium mb-3">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          class="border border-gray-300 rounded-lg px-4 py-2 w-full focus:border-none"
+          placeholder="Enter your name"
+          required
+        />
+        <p id="nameError" class="hidden text-red-500 text-sm mt-1 h-4">
+          Name Atleast 3 characters
+        </p>
+      </div>
+      <div class="mt-4">
+        <label class="block text-gray-700 font-medium mb-3">Email</label>
+        <input
+          type="email"
+          id="email"
+          class="border border-gray-300 w-full py-2 px-4 rounded-lg"
+          placeholder="Enter your email"
+          required
+        />
+        <p id="erroremail" class="hidden text-red-500 text-sm mt-1 h-4">
+          Enter your vaild email
+        </p>
+      </div>
+      <div class="mt-4">
+        <label class="block text-gray-700 font-medium mb-3">Password</label>
+        <input
+          type="password"
+          id="password"
+          class="border border-e-gray-300 w-full py-2 px-4 rounded-lg"
+          placeholder="Enter your password"
+          required
+        />
+        <p id="errorpassword" class="hidden text-red-500 text-sm mt-1 h-4">
+          passsword Atleast 6 characters
+        </p>
+      </div>
+
+      <div class="mt-4">
+        <label class="block text-gray-700 font-medium mb-3"
+          >Date of Birth</label
+        >
+        <input
+          type="date"
+          id="date"
+          class="border border-gray-300 px-4 py-2 w-full rounded-lg"
+        />
+        <p id="errordate" class="hidden text-red-500 text-sm mt-1 h-4">
+          date of birth must
+        </p>
+      </div>
+      <button
+        type="submit"
+        class="w-full bg-blue-600 px-4 py-2 text-white rounded-lg mt-4 hover:bg-blue-700 transition duration-200"
+      >
+        Register
+      </button>
+      <p class="text-gray-700 text-center mt-4 text-sm">
+        Already have an account?
+        <a class="text-blue-400 hover:underline cursor-pointer">Login</a>
+      </p>
+    </form>
+    <script>
+      //select inputbox
+      var nameInput = document.getElementById("name");
+      var emailInput = document.getElementById("email");
+      var passwordInput = document.getElementById("password");
+      var dateInput = document.getElementById("date");
+      // select error
+      var nameError = document.getElementById("nameError");
+      var erroremail = document.getElementById("erroremail");
+      var errorpassword = document.getElementById("errorpassword");
+      var errordate = document.getElementById("errordate");
+      //validateform
+      nameInput.addEventListener("input", function () {
+        if (nameInput.value.length < 3) {
+          nameError.classList.remove("hidden");
+        } else {
+          nameError.classList.add("hidden");
+        }
+      });
+      emailInput.addEventListener("input", function () {
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!emailPattern.test(emailInput.value)) {
+          erroremail.classList.remove("hidden");
+        } else {
+          erroremail.classList.add("hidden");
+        }
+      });
+      passwordInput.addEventListener("input", function () {
+        if (passwordInput.value.length < 6) {
+          errorpassword.classList.remove("hidden");
+        } else {
+          errorpassword.classList.add("hidden");
+        }
+      });
+      dateInput.addEventListener("input", function () {
+        if (dateInput.value === "") {
+          errordate.classList.remove("hidden");
+        } else {
+          errordate.classList.add("hidden");
+        }
+      });
+
+      var form = document.getElementById("registerForm");
+      form.addEventListener("submit", function () {
+        if (
+          nameError.classList.contains("hidden") &&
+          erroremail.classList.contains("hidden") &&
+          errorpassword.classList.contains("hidden") &&
+          errordate.classList.contains("hidden")
+        ) {
+          alert("Registration Successful....");
+        } else {
+          alert("please fix the errors..");
+        }
+      });
+    </script>
+  </body>
+</html>
